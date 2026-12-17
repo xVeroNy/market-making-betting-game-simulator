@@ -13,8 +13,20 @@ def expected_value(values, probabilities):
     probabilities = np.asarray(probabilities, dtype=float)
     return np.dot(values, probabilities)
 
-# Step 2 - one_reroll_die_value (not yet solved)
-# TODO: implement
+# Step 2 - one_reroll_die_value
+def one_reroll_die_value(sides):
+    # TODO: return {'value': expected winnings under optimal reroll policy, 'reroll_faces': sorted faces to reroll}
+    n = np.arange(1, sides + 1)
+    p = np.full(sides, 1 / sides)
+    mu = expected_value(n, p)
+    value = 0
+    reroll_faces = []
+
+    value = expected_value(np.maximum(n, mu), p) 
+    reroll_faces = [int(f) for f in n if f < mu]
+
+    return {"value": float(value),
+            "reroll_faces": (reroll_faces)}
 
 # Step 3 - pay_per_reroll_die_game (not yet solved)
 # TODO: implement
