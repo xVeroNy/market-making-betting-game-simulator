@@ -44,8 +44,37 @@ def pay_per_reroll_die_game(sides, reroll_cost):
             "value": V_star,
             }
 
-# Step 4 - red_black_card_game_value (not yet solved)
-# TODO: implement
+# Step 4 - red_black_card_game_value
+from functools import lru_cache
+
+def red_black_card_game_value(num_red, num_black):
+    # TODO: return {'value': expected payout under optimal stopping, 'stop_now': whether to stop immediately}.
+    r = num_red
+    b = num_black
+
+    @lru_cache(maxsize=None)
+    def V(r, b):
+        if r == 0 and b == 0: return 0
+        if r == 0 and b != 0: return 0
+        if r != 0 and b == 0: return r
+
+        return max(0, r / (r+b) * (1 + V(r-1, b)) + b / (r+b) * (-1 + V(r, b-1)))
+
+    if r > 0 and b > 0:    
+        cont = r / (r+b) * (1 + V(r-1, b)) + b / (r+b) * (-1 + V(r, b-1))
+    elif r > 0 and b == 0:
+        cont = r
+    elif r == 0 and b > 0:
+        cont = -1
+    elif r == 0 and b == 0:
+        cont = 0
+
+    value = float(max(0.0, cont))
+    stop_now = cont <= 0.0
+
+    return {"value": value,
+            "stop_now": stop_now,
+            }
 
 # Step 5 - make_quotes (not yet solved)
 # TODO: implement
