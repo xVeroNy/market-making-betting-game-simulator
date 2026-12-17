@@ -28,8 +28,21 @@ def one_reroll_die_value(sides):
     return {"value": float(value),
             "reroll_faces": (reroll_faces)}
 
-# Step 3 - pay_per_reroll_die_game (not yet solved)
-# TODO: implement
+# Step 3 - pay_per_reroll_die_game
+def pay_per_reroll_die_game(sides, reroll_cost):
+    # TODO: return {'threshold': t, 'value': V} for the pay-per-reroll die game under the optimal threshold policy.
+    V_star = float("-inf")
+    t_star = None
+
+    for t in range(1, sides + 1):
+        v = (t + sides) / 2 - (t - 1) / (sides - t + 1) * reroll_cost
+        if v > V_star:
+            V_star = v
+            t_star = t
+
+    return {"threshold": t_star,
+            "value": V_star,
+            }
 
 # Step 4 - red_black_card_game_value (not yet solved)
 # TODO: implement
