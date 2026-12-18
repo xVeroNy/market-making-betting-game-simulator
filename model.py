@@ -88,8 +88,21 @@ def make_quotes(fair_value, spread_width):
             "ask": ask,
             }
 
-# Step 6 - execute_trade (not yet solved)
-# TODO: implement
+# Step 6 - execute_trade
+def execute_trade(state, side, bid, ask, size=1):
+    # TODO: apply a counterparty trade against your bid/ask and return updated state
+    new_inv = state["inventory"]
+    new_cash = state["cash"]
+
+    if side == "buy":
+        new_cash += size * ask
+        new_inv -= size
+    elif side == "sell":
+        new_cash -= size * bid
+        new_inv += size
+
+    return {"cash": new_cash,
+        "inventory": new_inv}
 
 # Step 7 - mark_to_market_pnl (not yet solved)
 # TODO: implement
