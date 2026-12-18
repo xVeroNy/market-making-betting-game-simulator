@@ -164,8 +164,25 @@ def update_fair_value_from_trade(fair_value, side, bid, ask, adjustment):
 
     return float(fair_new)
 
-# Step 12 - update_remaining_card_value (not yet solved)
-# TODO: implement
+# Step 12 - update_remaining_card_value
+def update_remaining_card_value(remaining_counts, revealed_value):
+    # TODO: decrement the revealed card, prune zero counts, and return updated deck + mean value.
+    updated_dict = dict(remaining_counts)
+    updated_dict[revealed_value] -= 1
+
+    if updated_dict[revealed_value] <= 0:
+        del updated_dict[revealed_value]
+    N = sum(updated_dict.values())
+
+    if N == 0: 
+        ev = 0.0
+    else: 
+        p = [c / N for c in updated_dict.values()]
+        ev = expected_value(list(updated_dict.keys()), p)
+
+    return {"remaining_counts": updated_dict,
+            "expected_value": ev,
+            }
 
 # Step 13 - run_market_making_episode (not yet solved)
 # TODO: implement
