@@ -109,8 +109,17 @@ def mark_to_market_pnl(cash, inventory, settlement_value):
     # TODO: return total P&L given cash, remaining inventory, and settlement value.
     return cash + inventory * settlement_value
 
-# Step 8 - adverse_selection_loss (not yet solved)
-# TODO: implement
+# Step 8 - adverse_selection_loss
+import numpy as np
+
+def adverse_selection_loss(fair_value, bid, ask, informed_values, informed_probabilities):
+    # TODO: expected loss = E[(v-ask)*1{v>ask}] + E[(bid-v)*1{v<bid}] over informed_values.
+    informed_values = np.asarray(informed_values, dtype=float)
+    p = np.asarray(informed_probabilities, dtype=float)
+
+    loss = np.sum(p * (np.maximum(informed_values - ask, 0) + np.maximum(bid - informed_values, 0)))
+
+    return float(loss)
 
 # Step 9 - uncertainty_spread (not yet solved)
 # TODO: implement
