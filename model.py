@@ -15,7 +15,11 @@ def expected_value(values, probabilities):
 
 # Step 2 - one_reroll_die_value
 def one_reroll_die_value(sides):
-    # TODO: return {'value': expected winnings under optimal reroll policy, 'reroll_faces': sorted faces to reroll}
+    """Solve the die game with one optional reroll.
+
+    Returns a dict with value (expected winnings under the optimal policy)
+    and reroll_faces (sorted faces to reroll).
+    """
     n = np.arange(1, sides + 1)
     p = np.full(sides, 1 / sides)
     mu = expected_value(n, p)
