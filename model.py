@@ -34,7 +34,7 @@ def one_reroll_die_value(sides):
 
 # Step 3 - pay_per_reroll_die_game
 def pay_per_reroll_die_game(sides, reroll_cost):
-    # TODO: return {'threshold': t, 'value': V} for the pay-per-reroll die game under the optimal threshold policy.
+    """Return the optimal stopping threshold and value of the pay-per-reroll die game."""
     V_star = float("-inf")
     t_star = None
 
