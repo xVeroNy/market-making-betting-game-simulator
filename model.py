@@ -136,26 +136,15 @@ def uncertainty_spread(base_spread, uncertainty):
 
 # Step 10 - inventory_skewed_quotes
 def inventory_skewed_quotes(fair_value, spread_width, inventory, skew_strength):
-    """Return a bid and ask around fair_value, shifted against the current inventory."""
-    bid = fair_value - spread_width / 2
-    ask = fair_value + spread_width / 2
+    """Return a bid and ask around fair_value, shifted linearly against the inventory.
 
-    if inventory == 0 or skew_strength == 0:
-        shift = 0
-        mid = fair_value
-    else:
-        shift = skew_strength * inventory
-        mid = fair_value - shift
+    A long position lowers both quotes and a short position raises them.
+    """
+    mid = fair_value - skew_strength * inventory
+    half = spread_width / 2
 
-    if inventory > 0:
-        bid -= shift * inventory
-        ask -= shift * inventory
-    elif inventory < 0:
-        bid += shift * inventory
-        ask += shift * inventory
-
-    return {"bid": bid,
-            "ask": ask,
+    return {"bid": mid - half,
+            "ask": mid + half,
             }
 
 # Step 11 - update_fair_value_from_trade
