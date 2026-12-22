@@ -160,7 +160,7 @@ def inventory_skewed_quotes(fair_value, spread_width, inventory, skew_strength):
 
 # Step 11 - update_fair_value_from_trade
 def update_fair_value_from_trade(fair_value, side, bid, ask, adjustment):
-    # TODO: Update the fair-value estimate after observing a counterparty trade on the given side.
+    """Update the fair-value estimate after observing a counterparty trade on the given side."""
     sign_side = 1 if side == "buy" else -1 
     half_spread = (ask - bid) / 2
 
