@@ -8,7 +8,7 @@ import numpy as np
 
 # Step 1 - expected_value
 def expected_value(values, probabilities):
-    # TODO: return the expected value of the discrete distribution (values, probabilities).
+    """Return the expected value of the discrete distribution (values, probabilities)."""
     values = np.asarray(values, dtype=float)
     probabilities = np.asarray(probabilities, dtype=float)
     return np.dot(values, probabilities)
