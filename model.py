@@ -121,7 +121,7 @@ def mark_to_market_pnl(cash, inventory, settlement_value):
 import numpy as np
 
 def adverse_selection_loss(fair_value, bid, ask, informed_values, informed_probabilities):
-    # TODO: expected loss = E[(v-ask)*1{v>ask}] + E[(bid-v)*1{v<bid}] over informed_values.
+    """Return the expected loss to an informed trader, E[(v - ask)+] + E[(bid - v)+]."""
     informed_values = np.asarray(informed_values, dtype=float)
     p = np.asarray(informed_probabilities, dtype=float)
 
