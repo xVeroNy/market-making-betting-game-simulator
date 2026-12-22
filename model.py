@@ -193,7 +193,7 @@ def update_remaining_card_value(remaining_counts, revealed_value):
 
 # Step 13 - run_market_making_episode
 def run_market_making_episode(true_value, counterparty_sides, initial_fair_value, config):
-    # TODO: loop over counterparty_sides, quote, trade, update beliefs, then settle at true_value.
+    """Quote, trade and update beliefs for each counterparty side, then settle at true_value."""
     base_spread = config.get("base_spread", 0)
     uncertainty = config.get("uncertainty", 0)
     skew_strength = config.get("skew_strength", 0)
