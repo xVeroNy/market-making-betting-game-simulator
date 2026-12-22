@@ -86,7 +86,7 @@ def red_black_card_game_value(num_red, num_black):
 
 # Step 5 - make_quotes
 def make_quotes(fair_value, spread_width):
-    # TODO: return a dict with 'bid' and 'ask' symmetric around fair_value with total width spread_width
+    """Return a bid and ask symmetric around fair_value with total width spread_width."""
     
     half = spread_width / 2 
     bid = fair_value - half
