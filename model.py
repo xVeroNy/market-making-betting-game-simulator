@@ -52,7 +52,11 @@ def pay_per_reroll_die_game(sides, reroll_cost):
 from functools import lru_cache
 
 def red_black_card_game_value(num_red, num_black):
-    # TODO: return {'value': expected payout under optimal stopping, 'stop_now': whether to stop immediately}.
+    """Solve the red/black card game by dynamic programming.
+
+    Returns a dict with value (expected payout under optimal stopping)
+    and stop_now (whether to stop immediately).
+    """
     r = num_red
     b = num_black
 
