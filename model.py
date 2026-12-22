@@ -98,7 +98,7 @@ def make_quotes(fair_value, spread_width):
 
 # Step 6 - execute_trade
 def execute_trade(state, side, bid, ask, size=1):
-    # TODO: apply a counterparty trade against your bid/ask and return updated state
+    """Apply a counterparty trade against our bid/ask and return the updated state."""
     new_inv = state["inventory"]
     new_cash = state["cash"]
 
