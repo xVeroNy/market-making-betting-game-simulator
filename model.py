@@ -173,7 +173,7 @@ def update_fair_value_from_trade(fair_value, side, bid, ask, adjustment):
 
 # Step 12 - update_remaining_card_value
 def update_remaining_card_value(remaining_counts, revealed_value):
-    # TODO: decrement the revealed card, prune zero counts, and return updated deck + mean value.
+    """Remove the revealed card and return the updated deck with its mean value."""
     updated_dict = dict(remaining_counts)
     updated_dict[revealed_value] -= 1
 
